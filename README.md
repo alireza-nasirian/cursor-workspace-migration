@@ -32,9 +32,9 @@ A successful one-time migration from a Windows Surface Laptop to a Mac was repor
 | Keyboard shortcuts | ✅ Verified |
 | Project and global rules | ✅ Verified |
 | Local file history | ✅ Verified |
-| AI-generated plan files | Not yet verified |
+| AI-generated plan files | ❌ Failed — some migrated plan files are empty |
 
-No issues or manual adjustments were reported. Exact operating system and Cursor versions were not recorded. This is a user-reported successful migration, not an automated integration test or a guarantee of compatibility with every Cursor version. The precise script revision used was not recorded.
+The migration succeeded for the eight features listed above, but AI-generated plan migration was unsuccessful: some migrated plan files were empty. The cause has not yet been established. No other issues or manual adjustments were reported. Exact operating system and Cursor versions were not recorded. This is a user-reported successful migration, not an automated integration test or a guarantee of compatibility with every Cursor version. The precise script revision used was not recorded.
 
 ## Requirements
 
@@ -142,6 +142,8 @@ To roll back, quit Cursor and retain a copy of the current Mac directories, then
 Exports may contain proprietary source code, uncommitted files, API keys, conversation history, credentials, MCP configuration and personal filesystem paths. Keep them on trusted, preferably encrypted storage. Never commit an export or a migration snapshot to this repository. The scripts themselves make no network requests. The .gitignore is a convenience, not a guarantee against accidental disclosure.
 
 ## Known limitations and roadmap
+
+- **Known issue: AI-generated plans.** In the reported migration, some plan files were empty after migration. Preserve the original Windows plan files and backup, and compare file sizes and contents before and after transfer. Copying the plan directory alone does not establish that plans have been restored successfully. Root cause and a fix are pending.
 
 - One successful real-world migration has been reported; broader cross-version and automated integration testing remain pending.
 - No automated integrity verification or dry-run mode yet.
