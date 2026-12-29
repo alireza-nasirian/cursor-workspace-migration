@@ -2,7 +2,7 @@
 
 An unofficial, experimental utility for a one-time migration of Cursor IDE workspaces from Windows to macOS, using a PowerShell exporter and a Python importer. No GitHub repository, cloud sync or network connection is needed for the migration itself.
 
-> **Warning:** Cursor's internal storage is version-dependent. This project has not yet been validated end-to-end on real Windows and macOS installations. Keep your source machine and an independent backup intact. The importer replaces selected destination storage; it does not merge existing conversations.
+> **Warning:** Cursor's internal storage is version-dependent. The migration method has been successfully used on a real Windows-to-macOS migration; broader compatibility testing is still pending. Keep your source machine and an independent backup intact. The importer replaces selected destination storage; it does not merge existing conversations.
 
 ## What is transferred
 
@@ -17,6 +17,24 @@ An unofficial, experimental utility for a one-time migration of Cursor IDE works
 | Global MCP configuration | Backed up on Windows; manually review and migrate |
 | Authentication and OS credential stores | Sign in again |
 | Multi-root workspaces, checkpoints and embedded path references | Not automatically remapped |
+
+## Real-world migration validation
+
+A successful one-time migration from a Windows Surface Laptop to a Mac was reported by the repository owner on December 29, 2026.
+
+| Feature | Result |
+| --- | --- |
+| Project files and source code | ✅ Verified |
+| AI chat history | ✅ Verified |
+| Continuing previous AI conversations | ✅ Verified |
+| Agent transcripts | ✅ Verified |
+| Cursor settings and preferences | ✅ Verified |
+| Keyboard shortcuts | ✅ Verified |
+| Project and global rules | ✅ Verified |
+| Local file history | ✅ Verified |
+| AI-generated plan files | Not yet verified |
+
+No issues or manual adjustments were reported. Exact operating system and Cursor versions were not recorded. This is a user-reported successful migration, not an automated integration test or a guarantee of compatibility with every Cursor version. The precise script revision used was not recorded.
 
 ## Requirements
 
@@ -125,7 +143,7 @@ Exports may contain proprietary source code, uncommitted files, API keys, conver
 
 ## Known limitations and roadmap
 
-- Real-world cross-platform integration testing is pending.
+- One successful real-world migration has been reported; broader cross-version and automated integration testing remain pending.
 - No automated integrity verification or dry-run mode yet.
 - No automatic extension installation or MCP configuration import.
 - No automatic rewriting of paths inside settings, conversations, transcripts, checkpoints or multi-root workspaces.
